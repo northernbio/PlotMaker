@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv_zip_reports/
+.venv_popdyn/
+dist/
+outputs/
+*.zip
+apikey.txt

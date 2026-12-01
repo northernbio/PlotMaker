@@ -1,0 +1,63 @@
+ALCES zip reports — install on another Windows computer
+=======================================================
+
+Desktop window for graphs and tables from Cutblock Sequencer zips and
+Scenario PopDyn zips. Bring your own zip exports and browse to them.
+
+1. On this computer, build the zip
+-----------------------------------
+From this folder:
+
+    pack_zip_reports_gui.bat
+
+That writes dist\Zip_reports_GUI.zip (the Python window and these install
+files). Copy that zip to a USB drive or shared folder. Packing writes the
+zip from a staging folder, so an unzipped copy already in
+dist\Zip_reports_GUI stays in place. The PopDyn analogue folder is left
+alone too.
+
+2. On the other computer
+------------------------
+a. Install Python 3.10 or newer from https://www.python.org/downloads/
+   - Check "Add python.exe to PATH"
+   - Keep tcl/tk (Tkinter) enabled — it is on by default
+   Anaconda or Miniconda also works.
+
+b. Unzip Zip_reports_GUI.zip to a folder you can write to, for example
+   Documents\Zip_reports_GUI
+
+c. Double-click install_zip_reports_gui.bat
+   It creates a local virtual environment (.venv_zip_reports), installs
+   numpy, matplotlib, openpyxl, and python-docx, checks that the window
+   can open, and adds a Desktop shortcut named "ALCES zip reports".
+
+d. Double-click run_zip_reports_gui.bat  (or the Desktop shortcut)
+
+e. Browse and select one or more zip files. Opening Browse again adds
+   more files to the list. Clear list starts over. Results are written
+   under outputs\zip_reports\<folder>\
+
+3. What is in the zip
+---------------------
+    python\zip_reports\                 window and report code
+    python\trout_popdyn_v4_analyze.py   shared figure helpers
+    install_zip_reports_gui.bat
+    run_zip_reports_gui.bat
+    INSTALL_ZIP_REPORTS.txt
+
+The zip holds the program. Your scenario zip exports, STAC rasters, and
+apikey.txt stay on the computer where you build the package.
+
+4. After install
+----------------
+The window has two tabs: Cutblock Sequencer, and Scenario PopDyn. Each
+tab lists both output groups. A run uses the group that matches each zip.
+
+Wolf-density (WD) and range-disturbance (RD) PopDyn zips are written to
+separate folders.
+
+Tick Word report to write report.docx in the output folder. The document
+contains each plot from that run and a numbered caption under the figure.
+
+Plot request picks figures the window already draws. It does not call a
+model.
